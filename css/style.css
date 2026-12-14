@@ -414,11 +414,6 @@ body.home {
   letter-spacing: -0.02em;
   margin: 0 0 0.35em;
 }
-.page-lede {
-  margin: 0;
-  max-width: var(--measure);
-  color: var(--ash);
-}
 
 .site-foot {
   padding: clamp(2rem, 4vw, 3rem) var(--gutter);
