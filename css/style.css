@@ -1090,15 +1090,8 @@ body::after {
 }
 
 .contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 4.5rem);
-  align-items: start;
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
-  max-width: 62rem;
-}
-@media (min-width: 56rem) {
-  .contact { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  max-width: 34rem;
 }
 
 .contact__form { max-width: 34rem; }
@@ -1145,12 +1138,6 @@ body::after {
 
 .field__input:user-invalid { border-color: #c4502a; }
 
-.field__hint {
-  margin: 0.45rem 0 0;
-  font-size: var(--t-micro);
-  color: var(--ash);
-}
-
 .field--trap {
   position: absolute;
   left: -9999px;
@@ -1185,22 +1172,8 @@ body::after {
 .contact__status[data-kind="error"] { color: #e0734a; }
 
 .contact__direct {
-  border-top: 1px solid var(--ink-600);
+  margin: 2rem 0 0;
   padding-top: 1.5rem;
+  border-top: 1px solid var(--ink-600);
 }
-@media (min-width: 56rem) {
-  .contact__direct {
-    border-top: 0;
-    border-left: 1px solid var(--ink-600);
-    padding: 0 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  }
-}
-.contact__direct p { margin: 0 0 0.9rem; }
-.contact__direct a {
-  font-size: var(--t-body);
-  word-break: break-word;
-}
-.contact__note {
-  font-size: var(--t-small);
-  color: var(--ash);
-}
+.contact__direct a { word-break: break-word; }
