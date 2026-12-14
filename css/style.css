@@ -132,7 +132,7 @@ body.home {
   height: 100svh;
   display: grid;
   
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   isolation: isolate;
 }
 
@@ -308,10 +308,9 @@ body.home {
   padding-block-end: 0;
 }
 
-.hero__head, .hero__top, .hero__foot { pointer-events: none; }
+.hero__head, .hero__top { pointer-events: none; }
 .hero__head .nav a,
 .hero__head .identity,
-.hero__foot .hero__cta,
 .hero-cycle { pointer-events: auto; }
 
 .hero__top {
@@ -319,13 +318,6 @@ body.home {
   display: flex;
   align-items: flex-end;
   padding: 0 var(--gutter);
-}
-
-.hero__foot {
-  display: flex;
-  justify-content: center;
-  padding: var(--gutter);
-  padding-block-start: 0;
 }
 
 .identity { min-width: 0; }
@@ -340,26 +332,16 @@ body.home {
 }
 
 .identity__craft {
-  margin: 0 0 0.7em;
-  font-size: var(--t-small);
-  letter-spacing: 0.22em;
+  margin: 0 0 0.45em;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.5vw, 1.45rem);
+  letter-spacing: 0.3em;
+  
+  text-indent: 0.3em;
   text-transform: uppercase;
   color: var(--bone);
-  opacity: 0.86;
+  opacity: 0.92;
 }
-
-.hero__cta {
-  display: inline-block;
-  font-size: var(--t-small);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--amber-hi);
-  border-bottom: 1px solid var(--amber-hi);
-  padding-bottom: 0.4em;
-  transition: border-color 200ms ease, color 200ms ease;
-}
-.hero__cta:hover { color: var(--bone); border-color: var(--bone); }
 
 .nav {
   display: flex;
@@ -395,7 +377,7 @@ body.home {
 .hero .nav { padding-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer, .nav a, .hero__cta { transition: none; }
+  .layer, .nav a { transition: none; }
 }
 
 .site-head {
@@ -1028,7 +1010,6 @@ body::after {
 .block__label,
 .facts dt,
 .identity__craft,
-.hero__cta,
 .role-tag,
 .shelf-hint,
 .spine__title,
