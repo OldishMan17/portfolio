@@ -308,6 +308,10 @@ body.home {
   padding-block-end: 0;
 }
 
+.hero__head .nav {
+  margin-top: calc((var(--t-name) * 0.92 - 1.8rem) / 2);
+}
+
 .hero__head, .hero__top { pointer-events: none; }
 .hero__head .nav a,
 .hero__head .identity,
@@ -332,12 +336,13 @@ body.home {
 }
 
 .identity__craft {
-  margin: 0 0 0.45em;
+  margin: 0.15em 0 0;
   text-align: center;
-  font-size: clamp(0.95rem, 1.5vw, 1.45rem);
-  letter-spacing: 0.3em;
   
-  text-indent: 0.3em;
+  font-size: clamp(1.2rem, 2.5vw, 2.25rem);
+  letter-spacing: 0.5em;
+  
+  text-indent: 0.36em;
   text-transform: uppercase;
   color: var(--bone);
   opacity: 0.92;
