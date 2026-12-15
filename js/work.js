@@ -138,11 +138,17 @@
       if (e.key === 'Escape') closeShelf();
     });
 
-    /*  A click anywhere off the shelf closes too. Added 15 Dec 2026 with the
-        two-step click: clicking the case itself now opens the project, so
-        this is the gesture that replaces it.                              */
+    /*  A click on any empty space closes. Added 15 Dec 2026 with the two-step
+        click: clicking the case itself now opens the project, so this is the
+        gesture that replaces it.
+
+        The test is "not on a case", NOT "not on the shelf". The shelf board
+        runs the full width of the page while the cases occupy only the left
+        of it — about a thousand pixels of bare board at 1440 — and that bare
+        board is the most obvious empty space on the page to click. Testing
+        against #shelf left all of it dead.                                */
     document.addEventListener('click', function (e) {
-      if (!shelf.contains(e.target)) closeShelf();
+      if (!(e.target.closest && e.target.closest('.shelf-item'))) closeShelf();
     });
   }
 
