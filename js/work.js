@@ -74,15 +74,20 @@
   });
 
   /* ---- the shelf ---------------------------------------------------------
-     One click turns a title around: the spine flips to a back cover and the
-     items to its right are pushed along the shelf by the width change.
-     Double-click opens the project page.
+     Revised 15 Dec 2026. The control is now a two-step: the first click turns
+     a title around (the spine flips to a back cover and the items to its
+     right are pushed along by the width change), and a second click on the
+     SAME open case opens its project page.
 
-     Double-click is not a web convention and a keyboard user cannot perform
-     it, so it is a shortcut and never the only way in — the back cover
-     carries a real link, and that link is what screen readers and keyboards
-     use. touch-action:manipulation in the CSS stops a phone treating the
-     second tap as zoom.                                                    */
+     It used to close again on the second click, with double-click to open.
+     That was wrong twice over: the obvious next move after turning a case
+     over is to go in, and double-click is not a web convention and cannot be
+     performed from a keyboard at all.
+
+     Nothing closes on a click now, so closing has three routes that do not
+     compete with opening: turning over a different case, Escape, and a click
+     anywhere off the shelf. touch-action:manipulation in the CSS stops a
+     phone treating a quick second tap as zoom.                             */
 
   function closeShelf(except) {
     if (!shelf) return;
@@ -91,35 +96,53 @@
         if (li === except) return;
         li.removeAttribute('data-open');
         var btn = li.querySelector('.shelf-card');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-label',
+            (btn.getAttribute('data-label') || '') + ' — click to turn the case over.');
+        }
       });
   }
 
   if (shelf) {
     Array.prototype.slice.call(shelf.querySelectorAll('.shelf-card')).forEach(function (btn) {
       var li = btn.parentNode;
+      var label = (btn.getAttribute('aria-label') || '').split(' — ')[0];
+      btn.setAttribute('data-label', label);
+      btn.setAttribute('aria-label', label + ' — click to turn the case over.');
 
       btn.addEventListener('click', function (e) {
         /* the link on the back cover is a real link — let it navigate */
         if (e.target.closest && e.target.closest('a')) return;
-        var open = li.hasAttribute('data-open');
+
+        /* Already turned over: this click goes in. */
+        if (li.hasAttribute('data-open')) { go(); return; }
+
         closeShelf(li);
-        if (open) { li.removeAttribute('data-open'); btn.setAttribute('aria-expanded', 'false'); }
-        else      { li.setAttribute('data-open', ''); btn.setAttribute('aria-expanded', 'true'); }
+        li.setAttribute('data-open', '');
+        btn.setAttribute('aria-expanded', 'true');
+        /* The control's job changes once the case is open, so say so. */
+        btn.setAttribute('aria-label', label + ' — turned over. Click again to open the project page.');
       });
 
-      btn.addEventListener('dblclick', function (e) {
-        if (e.target.closest && e.target.closest('a')) return;
+      function go() {
         var href = btn.getAttribute('data-href');
         var r = document.querySelector('[data-role][aria-pressed="true"]');
         var sel = r ? r.getAttribute('data-role') : 'all';
         window.location.href = (sel && sel !== 'all') ? href + '?role=' + sel : href;
-      });
+      }
     });
 
     /* Escape closes whatever is open. */
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeShelf();
+    });
+
+    /*  A click anywhere off the shelf closes too. Added 15 Dec 2026 with the
+        two-step click: clicking the case itself now opens the project, so
+        this is the gesture that replaces it.                              */
+    document.addEventListener('click', function (e) {
+      if (!shelf.contains(e.target)) closeShelf();
     });
   }
 
