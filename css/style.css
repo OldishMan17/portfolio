@@ -614,11 +614,6 @@ body.home {
 }
 .facts dd { margin: 0; font-size: var(--t-small); }
 
-.blocks {
-  display: flex;
-  flex-direction: column;
-}
-
 .block {
   border-top: 1px solid var(--ink-600);
   padding: clamp(2.2rem, 5vw, 4rem) var(--gutter);
@@ -689,10 +684,6 @@ body.home {
   font-size: var(--t-micro);
   color: var(--ash);
 }
-
-[data-lead="produced"] .block--producing,
-[data-lead="directed"] .block--directing,
-[data-lead="written"]  .block--writing { order: -1; }
 
 .structural-note {
   border: 1px dashed rgba(242, 166, 62, 0.45);
